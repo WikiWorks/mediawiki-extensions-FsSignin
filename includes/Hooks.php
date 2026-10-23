@@ -39,7 +39,7 @@ class Hooks
 	 * @param OutputPage $out object
 	 * @param User $user current user
 	 * @param WebRequest $request why we're here
-	 * @param MediaWiki $mw object
+	 * @param MediaWiki\Actions\ActionEntryPoint|MediaWiki $mw
 	 *
 	 * Note that $title has to be passed by ref so we can replace it.
 	 */
@@ -49,7 +49,7 @@ class Hooks
 		OutputPage $out,
 		User $user,
 		WebRequest $request,
-		MediaWiki $mw
+		$mw
 	) {
 		global $wgOpenIDEndpoint;
 
