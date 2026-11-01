@@ -82,6 +82,8 @@ class Hooks
 			);
 			// When we curl_exec, return a string rather than output directly
 			curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+			// The FamilySearch firewall blocks requests without a user agent
+			curl_setopt($ch, CURLOPT_USERAGENT, "MediaWiki/" . MW_VERSION . " FsSignin");
 			// Ask for JSON instead of XML
 			$headers = [
 				"Accept: application/session-v1+json",
