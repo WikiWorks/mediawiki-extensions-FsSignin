@@ -17,6 +17,10 @@
 		"FsSigninEnableFoo": {
 			"description": "Enable the Foo feature.",
 			"value": true
+		},
+		"FsSigninSessionURL": {
+			"description": "Base URL of the FamilySearch session service. The session check appends /CURRENT.",
+			"value": "https://www.familysearch.org/service/ident/session/sessions"
 		}
 	},
 	"Hooks": {
