@@ -51,7 +51,7 @@ class Hooks
 		WebRequest $request,
 		$mw
 	) {
-		global $wgOpenIDEndpoint;
+		global $wgOpenIDEndpoint, $wgFsSigninSessionURL;
 
 		$sessionId = @$_COOKIE["fssessionid"];
 		// $wikiSessionId = @$_COOKIE["wiki_en_session"];
@@ -73,13 +73,9 @@ class Hooks
 
 			// make sure we test if the session is expired before we auto-login
 			// example 1135c3c1-4dc9-477c-b5dd-c41c57f6bedf-prod
-			
-			// @ATTENTION use "https://beta.familysearch.org/service/ident/session/sessions/CURRENT"
-			// for beta
+
 			// @see https://www.familysearch.org/service/ident/session/resource_SessionEndpoints.html
-			$ch = curl_init(
-				"https://www.familysearch.org/service/ident/session/sessions/CURRENT",
-			);
+			$ch = curl_init( "$wgFsSigninSessionURL/CURRENT" );
 			// When we curl_exec, return a string rather than output directly
 			curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 			// The FamilySearch firewall blocks requests without a user agent
