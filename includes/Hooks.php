@@ -20,7 +20,7 @@
 namespace MediaWiki\Extension\FsSignin;
 
 use Skin;
-use Title;
+use MediaWiki\Title\Title;
 use OutputPage;
 use User;
 use WebRequest;
